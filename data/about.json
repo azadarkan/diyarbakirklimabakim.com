@@ -1,0 +1,99 @@
+{
+  "heroTitle": "Klimanız Emin Ellerde, Konforunuz Güvende",
+  "heroSubtitle": "Yılların saha tecrübesini modern ölçüm ekipmanları ve dürüst esnaflık anlayışıyla birleştiriyoruz.",
+  "story": [
+    "Klima Yaşar Usta, iklimlendirme sektöründe temiz işçilik, doğru arıza tespiti ve kalıcı çözüm ilkeleriyle hizmet veren uzman teknik servis ekibidir.",
+    "Ev tipi duvar klimalarından iş yerlerindeki salon ve kaset tipi sistemlere kadar her cihazın uzun ömürlü, sessiz ve ekonomik çalışması için titizlikle çalışıyoruz. Gereksiz parça değişiminden kaçınır, her işlem öncesinde şeffaf bilgilendirme yaparız.",
+    "Kurucumuz xxxxx liderliğinde, güncel inverter ve R32 gaz teknolojilerine hakim ekibimizle dört mevsim kesintisiz iklimlendirme konforu sunuyoruz."
+  ],
+  "mission": "Müşterilerimizin yaşam ve çalışma alanlarında sağlıklı, verimli ve kesintisiz iklimlendirme sağlamak; her servis ziyaretinde güven, hız ve şeffaf fiyatlandırma sunmak.",
+  "vision": "Bölgemizde klima bakım, montaj ve teknik servis denildiğinde kalite standartları ve müşteri memnuniyetiyle akla gelen ilk isim olmak.",
+  "stats": [
+    { "value": 15, "suffix": "+", "label": "Yıllık Saha Tecrübesi" },
+    { "value": 4800, "suffix": "+", "label": "Tamamlanan Bakım & Onarım" },
+    { "value": 98, "suffix": "%", "label": "Müşteri Memnuniyeti" },
+    { "value": 20, "suffix": "+", "label": "Hizmet Verilen Marka" }
+  ],
+  "values": [
+    {
+      "icon": "bi-patch-check",
+      "title": "Dürüst & Şeffaf Yaklaşım",
+      "description": "Arıza tespitini net biçimde açıklar, onayınız olmadan hiçbir ek işlem veya parça değişimi yapmayız."
+    },
+    {
+      "icon": "bi-stars",
+      "title": "Temiz ve Özenli İşçilik",
+      "description": "Ev ve iş yerlerinizde koruyucu örtü ve özel yıkama brandası kullanarak ortamı temiz bırakırız."
+    },
+    {
+      "icon": "bi-speedometer2",
+      "title": "Modern Ölçüm Ekipmanları",
+      "description": "Dijital vakum pompası, hassas gaz terazisi, kaçak dedektörü ve termal ölçümlerle kesin sonuç alırız."
+    },
+    {
+      "icon": "bi-headset",
+      "title": "İşlem Sonrası Destek",
+      "description": "Servis sonrası aklınıza takılan tüm konularda ulaşabilir, garanti kapsamındaki desteğimizden yararlanabilirsiniz."
+    }
+  ],
+  "processSteps": [
+    {
+      "step": "01",
+      "title": "Talep & Randevu",
+      "description": "Telefon, WhatsApp veya iletişim formumuz üzerinden arıza/bakım talebinizi iletin."
+    },
+    {
+      "step": "02",
+      "title": "Hızlı Tespit & Bilgilendirme",
+      "description": "Uzman ekibimiz adresinize gelir, ölçüm yapar ve işlem öncesi net fiyat bilgisini paylaşır."
+    },
+    {
+      "step": "03",
+      "title": "Profesyonel Uygulama",
+      "description": "Onayınızın ardından temiz işçilik ve doğru ekipmanlarla bakım, montaj veya onarım tamamlanır."
+    },
+    {
+      "step": "04",
+      "title": "Test & Garanti Teslimi",
+      "description": "Üfleme sıcaklığı, akım ve sızdırmazlık testleri yapılır; cihazınız garantili şekilde teslim edilir."
+    }
+  ],
+  "brands": [
+    "Daikin",
+    "Mitsubishi Electric",
+    "Arçelik",
+    "Beko",
+    "Bosch",
+    "LG",
+    "Samsung",
+    "Vestel",
+    "Toshiba",
+    "Baymak",
+    "Demirdöküm",
+    "Gree",
+    "Midea",
+    "Airfel",
+    "ECA",
+    "Fujitsu"
+  ],
+  "team": [
+    {
+      "name": "xxxxx",
+      "role": "Kurucu & Baş Tekniker",
+      "experience": "xxxxx",
+      "specialty": "İnverter Sistemler, Arıza Teşhis & Montaj"
+    },
+    {
+      "name": "xxxxx",
+      "role": "Klima Bakım & Gaz Uzmanı",
+      "experience": "xxxxx",
+      "specialty": "Periyodik Bakım, Kaçak Tespiti & R32/R410A"
+    },
+    {
+      "name": "xxxxx",
+      "role": "Montaj & Tesisat Teknisyeni",
+      "experience": "xxxxx",
+      "specialty": "Split & Ticari Klima Kurulum, Bakır Borulama"
+    }
+  ]
+}

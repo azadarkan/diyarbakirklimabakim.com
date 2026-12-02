@@ -1,0 +1,168 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+
+<main>
+  <!-- SAYFA BAŞLIĞI -->
+  <section class="ky-page-header">
+    <div class="container">
+      <nav class="ky-breadcrumb" aria-label="Sayfa yolu">
+        <a href="/">Ana Sayfa</a>
+        <i class="bi bi-chevron-right small"></i>
+        <span>Hakkımızda</span>
+      </nav>
+      <h1 class="mb-3">Hakkımızda</h1>
+      <p class="fs-5 mb-0"><%= about.heroSubtitle %></p>
+    </div>
+  </section>
+
+  <!-- HİKAYEMİZ & MİSYON / VİZYON -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6 reveal">
+          <span class="section-badge"><i class="bi bi-building"></i> Biz Kimiz?</span>
+          <h2 class="display-6 fw-bold mb-4"><%= about.heroTitle %></h2>
+          <% about.story.forEach(function(paragraph) { %>
+            <p class="text-muted-ky mb-3"><%= paragraph %></p>
+          <% }); %>
+
+          <div class="row g-3 mt-3">
+            <div class="col-sm-6">
+              <div class="p-3 bg-white border rounded-4 h-100">
+                <div class="small text-muted-ky">Kurucu / Yetkili</div>
+                <div class="fw-bold text-dark mt-1"><%= site.brand.ownerName %></div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 bg-white border rounded-4 h-100">
+                <div class="small text-muted-ky">Kuruluş Yılı</div>
+                <div class="fw-bold text-dark mt-1"><%= site.brand.foundedYear %></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 reveal">
+          <div class="d-flex flex-column gap-4">
+            <div class="ky-service-card">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="ky-icon-box"><i class="bi bi-bullseye"></i></div>
+                <h3 class="h4 mb-0">Misyonumuz</h3>
+              </div>
+              <p class="text-muted-ky mb-0"><%= about.mission %></p>
+            </div>
+
+            <div class="ky-service-card">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="ky-icon-box"><i class="bi bi-eye"></i></div>
+                <h3 class="h4 mb-0">Vizyonumuz</h3>
+              </div>
+              <p class="text-muted-ky mb-0"><%= about.vision %></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- İSTATİSTİKLER -->
+  <section class="ky-stats-section py-5">
+    <div class="container py-3">
+      <div class="row g-4">
+        <% about.stats.forEach(function(stat) { %>
+          <div class="col-6 col-lg-3 reveal">
+            <div class="ky-stat-box">
+              <div class="stat-value mb-2" data-counter="<%= stat.value %>" data-suffix="<%= stat.suffix %>">
+                <%= stat.value %><%= stat.suffix %>
+              </div>
+              <div class="small text-white-50 fw-semibold"><%= stat.label %></div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEĞERLERİMİZ -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="text-center mx-auto mb-5" style="max-width: 640px;">
+        <span class="section-badge"><i class="bi bi-stars"></i> Çalışma İlkelerimiz</span>
+        <h2 class="display-6 fw-bold mb-2">Hizmet Kalitemizi Belirleyen Değerler</h2>
+        <p class="text-muted-ky mb-0">
+          Her bakım, montaj ve onarım işleminde değişmeyen standartlarımızla fark yaratıyoruz.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <% about.values.forEach(function(val) { %>
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="ky-service-card">
+              <div class="ky-service-icon">
+                <i class="bi <%= val.icon %>"></i>
+              </div>
+              <h3 class="h5 mb-2"><%= val.title %></h3>
+              <p class="small text-muted-ky mb-0"><%= val.description %></p>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- EKİBİMİZ (Kişisel isimler şimdilik xxxxx) -->
+  <section class="section-padding bg-ice-soft">
+    <div class="container">
+      <div class="text-center mx-auto mb-5" style="max-width: 620px;">
+        <span class="section-badge"><i class="bi bi-people"></i> Teknik Ekibimiz</span>
+        <h2 class="display-6 fw-bold mb-2">Alanında Uzman Ustalar</h2>
+        <p class="text-muted-ky mb-0">
+          Güncel klima teknolojilerine hakim, sertifikalı ve güler yüzlü teknik kadromuzla hizmetinizdeyiz.
+        </p>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        <% about.team.forEach(function(member) { %>
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="ky-service-card text-center align-items-center">
+              <div class="ky-avatar-placeholder mb-3" style="width: 72px; height: 72px; font-size: 1.8rem;">
+                <i class="bi bi-person-badge"></i>
+              </div>
+              <h3 class="h5 mb-1"><%= member.name %></h3>
+              <div class="small fw-bold text-primary mb-2"><%= member.role %></div>
+              <p class="small text-muted-ky mb-3"><%= member.specialty %></p>
+              <span class="badge bg-light text-dark border fw-semibold px-3 py-2">
+                Tecrübe: <%= member.experience %>
+              </span>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKA UZMANLIĞIMIZ -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="text-center mx-auto mb-5" style="max-width: 640px;">
+        <span class="section-badge"><i class="bi bi-patch-check"></i> Geniş Marka Desteği</span>
+        <h2 class="display-6 fw-bold mb-2">Hizmet Verdiğimiz Klima Markaları</h2>
+        <p class="text-muted-ky mb-0">
+          Garanti dışı tüm split, inverter, salon ve ticari klima markalarına özel teknik servis desteği sağlıyoruz.
+        </p>
+      </div>
+
+      <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-3">
+        <% about.brands.forEach(function(brand) { %>
+          <div class="col reveal">
+            <div class="ky-brand-chip"><%= brand %></div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <%- include('../partials/cta-banner') %>
+</main>
+
+<%- include('../partials/footer') %>

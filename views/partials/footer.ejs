@@ -1,0 +1,141 @@
+<footer class="ky-footer">
+  <div class="container">
+    <div class="row g-4">
+      <!-- Marka Özeti -->
+      <div class="col-lg-4 col-md-6">
+        <a class="d-inline-flex align-items-center gap-2 text-decoration-none mb-3" href="/">
+          <span class="ky-brand-mark">
+            <i class="bi bi-snow2"></i>
+          </span>
+          <span class="d-flex flex-column">
+            <span class="fs-5 fw-bold text-white lh-1"><%= site.brand.name %></span>
+            <span class="small text-info fw-semibold">Klima Teknik Servis</span>
+          </span>
+        </a>
+        <p class="small text-secondary mb-4" style="color: #94a3b8 !important;">
+          <%= site.brand.description %>
+        </p>
+        <div class="d-flex gap-2">
+          <a href="<%= site.social.instagram === 'xxxxx' ? '#' : site.social.instagram %>" class="btn btn-sm btn-outline-light rounded-circle" aria-label="Instagram" title="Instagram: <%= site.social.instagram %>">
+            <i class="bi bi-instagram"></i>
+          </a>
+          <a href="<%= site.social.facebook === 'xxxxx' ? '#' : site.social.facebook %>" class="btn btn-sm btn-outline-light rounded-circle" aria-label="Facebook" title="Facebook: <%= site.social.facebook %>">
+            <i class="bi bi-facebook"></i>
+          </a>
+          <a href="<%= site.social.youtube === 'xxxxx' ? '#' : site.social.youtube %>" class="btn btn-sm btn-outline-light rounded-circle" aria-label="YouTube" title="YouTube: <%= site.social.youtube %>">
+            <i class="bi bi-youtube"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Sayfalar -->
+      <div class="col-lg-2 col-md-6">
+        <h5>Hızlı Menü</h5>
+        <div class="d-flex flex-column">
+          <% site.navigation.forEach(function(item) { %>
+            <a class="ky-footer-link" href="<%= item.href %>">
+              <i class="bi bi-chevron-right small"></i><%= item.label %>
+            </a>
+          <% }); %>
+        </div>
+      </div>
+
+      <!-- Hizmetler -->
+      <div class="col-lg-3 col-md-6">
+        <h5>Hizmetlerimiz</h5>
+        <div class="d-flex flex-column">
+          <a class="ky-footer-link" href="/hizmetlerimiz"><i class="bi bi-chevron-right small"></i>Periyodik Klima Bakımı</a>
+          <a class="ky-footer-link" href="/hizmetlerimiz"><i class="bi bi-chevron-right small"></i>Klima Montaj & Demontaj</a>
+          <a class="ky-footer-link" href="/hizmetlerimiz"><i class="bi bi-chevron-right small"></i>Klima Arıza & Onarım</a>
+          <a class="ky-footer-link" href="/hizmetlerimiz"><i class="bi bi-chevron-right small"></i>Gaz Dolumu & Kaçak Tespiti</a>
+          <a class="ky-footer-link" href="/hizmetlerimiz"><i class="bi bi-chevron-right small"></i>Ticari & Salon Tipi Servis</a>
+        </div>
+      </div>
+
+      <!-- İletişim Bilgileri (Kişisel alanlar şimdilik xxxxx) -->
+      <div class="col-lg-3 col-md-6">
+        <h5>İletişim Bilgileri</h5>
+        <ul class="list-unstyled small d-flex flex-column gap-3 mb-0" style="color: #cbd5e1;">
+          <li class="d-flex align-items-start gap-2">
+            <i class="bi bi-telephone text-info mt-1"></i>
+            <div>
+              <div class="text-white fw-semibold">Telefon</div>
+              <a href="tel:<%= site.contact.phoneHref %>" class="text-decoration-none" style="color: #94a3b8;"><%= site.contact.phoneDisplay %></a>
+            </div>
+          </li>
+          <li class="d-flex align-items-start gap-2">
+            <i class="bi bi-whatsapp text-success mt-1"></i>
+            <div>
+              <div class="text-white fw-semibold">WhatsApp</div>
+              <span><%= site.contact.whatsappDisplay %></span>
+            </div>
+          </li>
+          <li class="d-flex align-items-start gap-2">
+            <i class="bi bi-envelope text-info mt-1"></i>
+            <div>
+              <div class="text-white fw-semibold">E-posta</div>
+              <a href="mailto:<%= site.contact.email %>" class="text-decoration-none" style="color: #94a3b8;"><%= site.contact.email %></a>
+            </div>
+          </li>
+          <li class="d-flex align-items-start gap-2">
+            <i class="bi bi-geo-alt text-info mt-1"></i>
+            <div>
+              <div class="text-white fw-semibold">Adres</div>
+              <span><%= site.contact.address %></span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ky-footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <div>
+        &copy; <%= currentYear %> <strong class="text-white"><%= site.brand.name %></strong>. Tüm hakları saklıdır.
+      </div>
+      <div>
+        Yetkili: <span class="text-white"><%= site.brand.ownerName %></span> &middot; Vergi No: <span class="text-white"><%= site.brand.taxNumber %></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Sabit Hızlı İletişim & Yukarı Çık Butonları -->
+<div class="ky-floating-actions">
+  <a
+    href="<%= site.contact.whatsappNumber === 'xxxxx' ? '/iletisim' : 'https://wa.me/' + site.contact.whatsappNumber %>"
+    class="ky-float-btn ky-float-whatsapp"
+    aria-label="WhatsApp ile iletişime geç"
+    title="WhatsApp (<%= site.contact.whatsappDisplay %>)"
+  >
+    <i class="bi bi-whatsapp"></i>
+  </a>
+  <a
+    href="tel:<%= site.contact.phoneHref %>"
+    class="ky-float-btn ky-float-phone"
+    aria-label="Telefonla ara"
+    title="Ara (<%= site.contact.phoneDisplay %>)"
+  >
+    <i class="bi bi-telephone-fill"></i>
+  </a>
+  <button
+    type="button"
+    id="backToTopBtn"
+    class="ky-float-btn ky-float-top"
+    aria-label="Yukarı çık"
+    title="Yukarı çık"
+  >
+    <i class="bi bi-arrow-up"></i>
+  </button>
+</div>
+
+<!-- Bootstrap 5.3 Bundle JS -->
+<script
+  src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+  crossorigin="anonymous"
+></script>
+
+<!-- Özel Front-end Script -->
+<script src="/js/main.js"></script>
+</body>
+</html>

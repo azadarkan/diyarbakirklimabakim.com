@@ -1,0 +1,134 @@
+[
+  {
+    "id": "klima-bakimi",
+    "slug": "klima-bakimi",
+    "title": "Periyodik Klima Bakımı",
+    "category": "bakim",
+    "categoryLabel": "Bakım & Temizlik",
+    "icon": "bi-wind",
+    "badge": "En Çok Tercih Edilen",
+    "featured": true,
+    "shortDescription": "Antibakteriyel solüsyonlarla iç ve dış ünite temizliği, filtre dezenfeksiyonu ve performans kontrolü.",
+    "fullDescription": "Klima performansını maksimum seviyeye çıkarmak, enerji tüketimini %30'a kadar azaltmak ve sağlıklı hava solumak için kapsamlı periyodik bakım uyguluyoruz. İç ünite serpantinleri, fan kanatları, drenaj hattı ve dış ünite kondanseri özel ekipmanlarla temizlenir.",
+    "duration": "45 - 60 dk",
+    "warranty": "1 Yıl İşçilik Garantisi",
+    "priceInfo": "İşlem öncesi net fiyat bilgisi",
+    "features": [
+      "İç ünite evaporatör ve fan türbini derin temizliği",
+      "Antibakteriyel ilaçlı hijyen ve koku giderme",
+      "Drenaj tavası ve tahliye hattı basınçlı kontrolü",
+      "Dış ünite kondanser temizliği ve gaz basınç ölçümü",
+      "Elektrik bağlantıları, akım ve üfleme sıcaklığı testi"
+    ]
+  },
+  {
+    "id": "klima-montaj",
+    "slug": "klima-montaj",
+    "title": "Klima Montaj & Demontaj",
+    "category": "montaj",
+    "categoryLabel": "Montaj & Söküm",
+    "icon": "bi-wrench-adjustable-circle",
+    "badge": "Vakumlu Kurulum",
+    "featured": true,
+    "shortDescription": "Yeni klima kurulumu, mevcut klimanın gazı toplanarak sökülmesi ve yeni adrese güvenle taşınması.",
+    "fullDescription": "Klimanızın verimli ve sessiz çalışması doğru montajla başlar. Hava akışına uygun yer tespiti, kaliteli bakır borulama, eksiksiz vakumlama işlemi ve estetik tesisat düzenlemesi ile uzun ömürlü kurulum yapıyoruz.",
+    "duration": "90 - 150 dk",
+    "warranty": "1 Yıl Montaj Garantisi",
+    "priceInfo": "BTU ve boru mesafesine göre net fiyat",
+    "features": [
+      "Ücretsiz konum ve kapasite uygunluk kontrolü",
+      "Demontajda gazın dış üniteye kayıpsız toplanması",
+      "Dijital pompa ile tam vakumlama işlemi",
+      "Titreşim önleyici takoz ve teraziye tam oturtma",
+      "Kaçak testi ve devreye alma performans raporu"
+    ]
+  },
+  {
+    "id": "klima-ariza-onarim",
+    "slug": "klima-ariza-onarim",
+    "title": "Klima Arıza & Onarım",
+    "category": "onarim",
+    "categoryLabel": "Arıza & Onarım",
+    "icon": "bi-cpu",
+    "badge": "Hızlı Müdahale",
+    "featured": true,
+    "shortDescription": "Soğutmama, ısıtmama, su akıtma, ses yapma ve elektronik kart arızalarına yerinde profesyonel çözüm.",
+    "fullDescription": "Her marka ve model split, inverter, kaset ve salon tipi klimalarda meydana gelen mekanik ve elektronik arızaları gelişmiş ölçüm cihazlarıyla nokta atışı tespit ediyor, orijinal yedek parçalarla garantili onarım sağlıyoruz.",
+    "duration": "60 - 120 dk",
+    "warranty": "1 Yıl Parça & İşçilik Garantisi",
+    "priceInfo": "Arıza tespiti sonrası onaylı onarım",
+    "features": [
+      "Elektronik ana kart ve sensör arıza tespiti",
+      "Su akıtma ve drenaj tıkanıklığı kalıcı çözümü",
+      "Kompresör, kapasitör ve fan motoru değişimi",
+      "Hata kodu analizi ve sistem kalibrasyonu",
+      "Orijinal veya muadil onaylı yedek parça kullanımı"
+    ]
+  },
+  {
+    "id": "gaz-dolumu",
+    "slug": "gaz-dolumu",
+    "title": "Klima Gaz Dolumu & Kaçak Tespiti",
+    "category": "bakim",
+    "categoryLabel": "Bakım & Temizlik",
+    "icon": "bi-thermometer-snow",
+    "badge": "R32 / R410A",
+    "featured": true,
+    "shortDescription": "Azot basınç testi ile gaz kaçağı tespiti, kaçak onarımı ve dijital terazi ile standartlara uygun gaz şarjı.",
+    "fullDescription": "Klimalar normal şartlarda gaz eksiltmez; eksilme varsa mutlaka kaçak noktası bulunmalıdır. Sadece gaz basmak yerine önce kaçağı tespit edip gideriyor, ardından üretici etiket değerine göre dijital hassas teraziyle R32 veya R410A gaz dolumu yapıyoruz.",
+    "duration": "60 - 90 dk",
+    "warranty": "1 Yıl İşçilik Garantisi",
+    "priceInfo": "Gaz türü ve gramajına göre belirlenir",
+    "features": [
+      "Azot testi ve elektronik dedektörle kaçak tespiti",
+      "Rekor, valf ve bakır boru kaynak onarımı",
+      "Sistem içi nemin vakum pompası ile tahliyesi",
+      "R32 ve R410A çevre dostu orijinal soğutucu gaz",
+      "Hassas terazi ile tam fabrika gramajında dolum"
+    ]
+  },
+  {
+    "id": "tesisat-altyapi",
+    "slug": "tesisat-altyapi",
+    "title": "Klima Alt Yapı & Bakır Boru Tesisatı",
+    "category": "montaj",
+    "categoryLabel": "Montaj & Söküm",
+    "icon": "bi-diagram-3",
+    "badge": "İnşaat & Tadilat",
+    "featured": false,
+    "shortDescription": "Yeni yapılan veya tadilat gören ev ve iş yerleri için sıva altı bakır boru, sinyal kablosu ve gider tesisatı.",
+    "fullDescription": "Tadilat veya inşaat aşamasında duvar içi klima alt yapınızı projeye uygun şekilde hazırlıyoruz. İzolasyonlu kalın etli bakır borular, yüksek kaliteli sinyal kabloları ve eğimi doğru verilmiş drenaj hatları ile sonradan kırma-dökme derdini ortadan kaldırıyoruz.",
+    "duration": "Projeye göre",
+    "warranty": "2 Yıl Tesisat Garantisi",
+    "priceInfo": "Keşif sonrası metraj bazlı fiyat",
+    "features": [
+      "Sıva altı estetik gizli borulama uygulaması",
+      "Yüksek yoğunluklu UV dayanımlı boru izolasyonu",
+      "Basınç testi ile sıva öncesi sızdırmazlık güvencesi",
+      "Drenaj hattı eğim ve akış kontrolü",
+      "İleride yapılacak montaj için hazır bağlantı uçları"
+    ]
+  },
+  {
+    "id": "ticari-vrf-servis",
+    "slug": "ticari-vrf-servis",
+    "title": "Ticari & Salon Tipi Klima Servisi",
+    "category": "kurumsal",
+    "categoryLabel": "Kurumsal & Ticari",
+    "icon": "bi-building-gear",
+    "badge": "Kurumsal Anlaşma",
+    "featured": false,
+    "shortDescription": "Ofis, mağaza, restoran ve atölyeler için salon tipi, kaset tipi ve kanallı klimalarda periyodik servis.",
+    "fullDescription": "İşletmenizin iklimlendirme sistemlerinin kesintisiz çalışması için esnek saatlerde kurumsal bakım ve acil müdahale hizmeti sunuyoruz. Birden fazla cihazı olan işletmelere özel yıllık periyodik bakım planları hazırlıyoruz.",
+    "duration": "Cihaz adedine göre",
+    "warranty": "Sözleşmeli Servis Güvencesi",
+    "priceInfo": "Kurumsal keşif ve teklif",
+    "features": [
+      "Salon, kaset, kanallı ve multi split sistem desteği",
+      "Mesai dışı veya hafta sonu planlanabilir bakım",
+      "Cihaz bazlı bakım takip formu ve performans raporu",
+      "Öncelikli arıza müdahale desteği",
+      "Çoklu cihazlarda avantajlı bakım planları"
+    ]
+  }
+]

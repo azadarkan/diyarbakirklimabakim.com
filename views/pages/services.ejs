@@ -1,0 +1,174 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+
+<main>
+  <!-- SAYFA BAŞLIĞI -->
+  <section class="ky-page-header">
+    <div class="container">
+      <nav class="ky-breadcrumb" aria-label="Sayfa yolu">
+        <a href="/">Ana Sayfa</a>
+        <i class="bi bi-chevron-right small"></i>
+        <span>Hizmetlerimiz</span>
+      </nav>
+      <h1 class="mb-3">Hizmetlerimiz</h1>
+      <p class="fs-5 mb-0">
+        Ev ve iş yerlerinizdeki tüm iklimlendirme sistemleri için periyodik bakım, vakumlu montaj, arıza onarım ve gaz dolumu çözümleri.
+      </p>
+    </div>
+  </section>
+
+  <!-- KATEGORİ FİLTRESİ VE HİZMET KARTLARI -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-center gap-2 mb-5" role="group" aria-label="Hizmet kategorileri">
+        <button type="button" class="ky-filter-btn active" data-service-filter="all">
+          Tümü (<%= services.length %>)
+        </button>
+        <button type="button" class="ky-filter-btn" data-service-filter="bakim">
+          Bakım & Temizlik
+        </button>
+        <button type="button" class="ky-filter-btn" data-service-filter="montaj">
+          Montaj & Söküm
+        </button>
+        <button type="button" class="ky-filter-btn" data-service-filter="onarim">
+          Arıza & Onarım
+        </button>
+        <button type="button" class="ky-filter-btn" data-service-filter="kurumsal">
+          Kurumsal & Ticari
+        </button>
+      </div>
+
+      <div class="row g-4">
+        <% services.forEach(function(service) { %>
+          <div class="col-md-6 col-lg-4 reveal" id="<%= service.slug %>" data-service-category="<%= service.category %>">
+            <article class="ky-service-card">
+              <% if (service.badge) { %>
+                <span class="ky-service-badge"><%= service.badge %></span>
+              <% } %>
+
+              <div class="ky-service-icon">
+                <i class="bi <%= service.icon %>"></i>
+              </div>
+
+              <div class="small fw-bold text-primary mb-1"><%= service.categoryLabel %></div>
+              <h2 class="h4 mb-2"><%= service.title %></h2>
+              <p class="small text-muted-ky mb-3"><%= service.shortDescription %></p>
+
+              <ul class="ky-feature-list mb-4 flex-grow-1">
+                <% service.features.slice(0, 3).forEach(function(feat) { %>
+                  <li>
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span><%= feat %></span>
+                  </li>
+                <% }); %>
+              </ul>
+
+              <div class="d-flex flex-wrap gap-2 small text-muted-ky py-3 border-top border-bottom mb-3">
+                <span class="me-auto"><i class="bi bi-clock text-primary me-1"></i><%= service.duration %></span>
+                <span><i class="bi bi-shield-check text-success me-1"></i><%= service.warranty %></span>
+              </div>
+
+              <div class="d-flex gap-2">
+                <button
+                  type="button"
+                  class="btn btn-ky-outline btn-sm flex-grow-1"
+                  data-bs-toggle="modal"
+                  data-bs-target="#serviceDetailModal"
+                  data-service="<%= JSON.stringify(service) %>"
+                >
+                  <i class="bi bi-info-circle me-1"></i>Detaylar
+                </button>
+                <a
+                  href="/iletisim?hizmet=<%= encodeURIComponent(service.title) %>"
+                  class="btn btn-ky-primary btn-sm flex-grow-1"
+                >
+                  <i class="bi bi-calendar2-check me-1"></i>Talep Oluştur
+                </a>
+              </div>
+            </article>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- GARANTİ VE ŞEFFAF FİYAT BİLGİLENDİRMESİ -->
+  <section class="section-padding bg-ice-soft">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-5 reveal">
+          <span class="section-badge"><i class="bi bi-shield-check"></i> Servis Güvencemiz</span>
+          <h2 class="h1 fw-bold mb-3">İşlem Öncesi Net Fiyat, İşlem Sonrası Garanti</h2>
+          <p class="text-muted-ky mb-0">
+            Klima modeli, BTU kapasitesi ve arıza durumuna göre yerinde inceleme sonrası net fiyat paylaşılır. Onayınız olmadan hiçbir işlem uygulanmaz.
+          </p>
+        </div>
+        <div class="col-lg-7">
+          <div class="row g-3">
+            <% about.processSteps.forEach(function(step) { %>
+              <div class="col-sm-6 reveal">
+                <div class="ky-step-card">
+                  <div class="ky-step-number"><%= step.step %></div>
+                  <h3 class="h6 fw-bold mb-1"><%= step.title %></h3>
+                  <p class="small text-muted-ky mb-0"><%= step.description %></p>
+                </div>
+              </div>
+            <% }); %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- include('../partials/cta-banner') %>
+</main>
+
+<!-- HİZMET DETAY MODALI -->
+<div class="modal fade" id="serviceDetailModal" tabindex="-1" aria-labelledby="modalServiceTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+      <div class="modal-header bg-navy text-white border-0 px-4 py-3">
+        <div>
+          <span id="modalServiceBadge" class="badge bg-info text-dark mb-1"></span>
+          <h3 class="modal-title h4 text-white mb-0" id="modalServiceTitle"></h3>
+        </div>
+        <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Kapat"></button>
+      </div>
+      <div class="modal-body p-4">
+        <p id="modalServiceDesc" class="text-muted-ky mb-4"></p>
+
+        <div class="row g-3 mb-4">
+          <div class="col-sm-4">
+            <div class="p-3 bg-light rounded-3 h-100">
+              <div class="small text-muted-ky">Ortalama Süre</div>
+              <div id="modalServiceDuration" class="fw-bold text-dark mt-1"></div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="p-3 bg-light rounded-3 h-100">
+              <div class="small text-muted-ky">Garanti</div>
+              <div id="modalServiceWarranty" class="fw-bold text-success mt-1"></div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="p-3 bg-light rounded-3 h-100">
+              <div class="small text-muted-ky">Fiyatlandırma</div>
+              <div id="modalServicePrice" class="fw-bold text-dark mt-1"></div>
+            </div>
+          </div>
+        </div>
+
+        <h4 class="h6 fw-bold mb-3">Hizmet Kapsamı</h4>
+        <ul id="modalServiceFeatures" class="ky-feature-list mb-0"></ul>
+      </div>
+      <div class="modal-footer border-top px-4 py-3">
+        <button type="button" class="btn btn-ky-outline btn-sm" data-bs-dismiss="modal">Kapat</button>
+        <a id="modalServiceCta" href="/iletisim" class="btn btn-ky-primary btn-sm">
+          <i class="bi bi-calendar2-check me-1"></i>Bu Hizmet İçin Randevu Al
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

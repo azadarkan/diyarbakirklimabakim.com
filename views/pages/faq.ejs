@@ -1,0 +1,122 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+
+<main>
+  <!-- SAYFA BAŞLIĞI -->
+  <section class="ky-page-header">
+    <div class="container">
+      <nav class="ky-breadcrumb" aria-label="Sayfa yolu">
+        <a href="/">Ana Sayfa</a>
+        <i class="bi bi-chevron-right small"></i>
+        <span>Sıkça Sorulan Sorular</span>
+      </nav>
+      <h1 class="mb-3">Sıkça Sorulan Sorular</h1>
+      <p class="fs-5 mb-0">
+        Klima bakımı, arıza nedenleri, gaz dolumu, montaj ve garanti koşulları hakkında en çok sorulan soruları burada bulabilirsiniz.
+      </p>
+    </div>
+  </section>
+
+  <!-- ARAMA, FİLTRE VE AKORDİYON -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <!-- Canlı Arama Çubuğu -->
+          <div class="ky-search-input-wrap mb-4">
+            <i class="bi bi-search"></i>
+            <input
+              type="search"
+              id="faqSearchInput"
+              class="form-control"
+              placeholder="Soru veya anahtar kelime ara... (ör. gaz, su akıtma, bakım, vakum)"
+              aria-label="Sıkça sorulan sorularda ara"
+            />
+          </div>
+
+          <!-- Kategori Filtreleri -->
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+            <div class="d-flex flex-wrap gap-2" role="group" aria-label="Soru kategorileri">
+              <button type="button" class="ky-filter-btn active" data-faq-filter="all">Tümü</button>
+              <button type="button" class="ky-filter-btn" data-faq-filter="bakim">Bakım & Temizlik</button>
+              <button type="button" class="ky-filter-btn" data-faq-filter="ariza">Arıza & Gaz</button>
+              <button type="button" class="ky-filter-btn" data-faq-filter="montaj">Montaj & Taşıma</button>
+              <button type="button" class="ky-filter-btn" data-faq-filter="servis">Servis & Garanti</button>
+            </div>
+            <span id="faqResultCount" class="small text-muted-ky fw-semibold">
+              <%= faqs.length %> soru gösteriliyor
+            </span>
+          </div>
+
+          <!-- Akordiyon Listesi -->
+          <div class="accordion ky-accordion" id="faqMainAccordion">
+            <% faqs.forEach(function(item, idx) { %>
+              <div class="accordion-item" data-faq-item data-faq-category="<%= item.category %>">
+                <h2 class="accordion-header" id="faqHeading<%= idx %>">
+                  <button
+                    class="accordion-button <%= idx !== 0 ? 'collapsed' : '' %>"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faqCollapse<%= idx %>"
+                    aria-expanded="<%= idx === 0 ? 'true' : 'false' %>"
+                    aria-controls="faqCollapse<%= idx %>"
+                  >
+                    <span class="me-3">
+                      <span class="badge bg-ice-soft text-primary me-2 fw-semibold"><%= item.categoryLabel %></span>
+                      <%= item.question %>
+                    </span>
+                  </button>
+                </h2>
+                <div
+                  id="faqCollapse<%= idx %>"
+                  class="accordion-collapse collapse <%= idx === 0 ? 'show' : '' %>"
+                  aria-labelledby="faqHeading<%= idx %>"
+                  data-bs-parent="#faqMainAccordion"
+                >
+                  <div class="accordion-body">
+                    <%= item.answer %>
+                  </div>
+                </div>
+              </div>
+            <% }); %>
+          </div>
+
+          <!-- Sonuç Bulunamadı Durumu -->
+          <div id="faqEmptyState" class="text-center p-5 bg-white border rounded-4 d-none">
+            <div class="ky-icon-box mx-auto mb-3">
+              <i class="bi bi-search"></i>
+            </div>
+            <h3 class="h5 mb-2">Aramanızla eşleşen bir soru bulunamadı</h3>
+            <p class="small text-muted-ky mb-3">
+              Farklı bir kelime deneyebilir veya sorunuzu doğrudan teknik ekibimize iletebilirsiniz.
+            </p>
+            <div class="d-flex justify-content-center gap-2">
+              <button type="button" id="faqResetBtn" class="btn btn-ky-outline btn-sm">Filtreyi Temizle</button>
+              <a href="/iletisim" class="btn btn-ky-primary btn-sm">Bize Sorun</a>
+            </div>
+          </div>
+
+          <!-- Hala Sorunuz Mu Var? -->
+          <div class="mt-5 p-4 p-md-5 bg-ice-soft border rounded-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-4">
+            <div>
+              <h3 class="h4 mb-2">Aradığınız cevabı bulamadınız mı?</h3>
+              <p class="text-muted-ky mb-0">
+                Klimanızdaki arıza kodu veya teknik sorularınız için ekibimizle doğrudan iletişime geçebilirsiniz.
+              </p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="/iletisim" class="btn btn-ky-primary">
+                <i class="bi bi-chat-dots me-2"></i>İletişime Geç
+              </a>
+              <a href="tel:<%= site.contact.phoneHref %>" class="btn btn-ky-outline">
+                <i class="bi bi-telephone me-2"></i><%= site.contact.phoneDisplay %>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

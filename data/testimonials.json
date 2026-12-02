@@ -1,0 +1,26 @@
+[
+  {
+    "id": "rev-1",
+    "name": "xxxxx",
+    "location": "xxxxx",
+    "service": "Periyodik Klima Bakımı",
+    "rating": 5,
+    "comment": "Randevu saatinde geldiler, yıkama brandası takarak tek bir damla bile etrafı kirletmeden klimamızı tertemiz yaptılar. Koku tamamen gitti, soğutma bariz şekilde arttı."
+  },
+  {
+    "id": "rev-2",
+    "name": "xxxxx",
+    "location": "xxxxx",
+    "service": "Klima Arıza & Onarım",
+    "rating": 5,
+    "comment": "Başka yerlerin kart değişecek dediği klimamızın aslında sensör ve bağlantı kaynaklı arızasını hemen tespit edip uygun maliyetle çözdüler. Gerçekten dürüst bir ekip."
+  },
+  {
+    "id": "rev-3",
+    "name": "xxxxx",
+    "location": "xxxxx",
+    "service": "Klima Montaj & Demontaj",
+    "rating": 5,
+    "comment": "Ev taşırken eski klimamızın gazını toplayıp söktüler, yeni eve de vakumlayarak çok düzgün bir şekilde montajını yaptılar. Eline sağlık ustam."
+  }
+]

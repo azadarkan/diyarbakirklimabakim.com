@@ -1,0 +1,285 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+
+<main>
+  <!-- HERO BÖLÜMÜ -->
+  <section class="ky-hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="section-badge section-badge-dark">
+            <i class="bi bi-patch-check-fill"></i> Garantili Klima Teknik Servis
+          </span>
+          <h1 class="mb-4">
+            Dört Mevsim Ferahlık İçin <span class="ky-hero-highlight">Uzman Klima Servisi</span>
+          </h1>
+          <p class="ky-hero-lead mb-4">
+            Klima bakım, montaj, demontaj, arıza onarım ve R32/R410A gaz dolumu işlemlerinde hızlı, temiz ve garantili teknik servis hizmeti.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="/iletisim" class="btn btn-ky-primary btn-lg">
+              <i class="bi bi-calendar2-check me-2"></i>Hızlı Servis Talebi
+            </a>
+            <a href="/hizmetlerimiz" class="btn btn-ky-outline-light btn-lg">
+              <i class="bi bi-grid me-2"></i>Hizmetlerimizi İncele
+            </a>
+          </div>
+
+          <div class="ky-hero-stats">
+            <% about.stats.slice(0, 3).forEach(function(stat) { %>
+              <div>
+                <div class="ky-hero-stat-num" data-counter="<%= stat.value %>" data-suffix="<%= stat.suffix %>">
+                  <%= stat.value %><%= stat.suffix %>
+                </div>
+                <div class="ky-hero-stat-label"><%= stat.label %></div>
+              </div>
+            <% }); %>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="ky-hero-visual text-center">
+            <img
+              src="/img/hero-ac.svg"
+              alt="Klima Yaşar Usta Profesyonel Klima Bakım ve Servis"
+              class="img-fluid"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GÜVEN ROZETLERİ -->
+  <section class="ky-trust-strip pb-4">
+    <div class="container">
+      <div class="row g-3">
+        <% site.trustBadges.forEach(function(badge) { %>
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="ky-trust-card">
+              <div class="ky-icon-box">
+                <i class="bi <%= badge.icon %>"></i>
+              </div>
+              <div>
+                <h2 class="h6 mb-1 fw-bold"><%= badge.title %></h2>
+                <p class="small text-muted-ky mb-0"><%= badge.subtitle %></p>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÖNE ÇIKAN HİZMETLER -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="row align-items-end justify-content-between mb-5 g-3">
+        <div class="col-lg-7">
+          <span class="section-badge"><i class="bi bi-tools"></i> Hizmetlerimiz</span>
+          <h2 class="display-6 fw-bold mb-2">Klimanız İçin İhtiyacınız Olan Tüm Çözümler</h2>
+          <p class="text-muted-ky mb-0">
+            Split, inverter, salon ve ticari klimalar için standartlara uygun bakım, montaj ve arıza onarım hizmetleri sunuyoruz.
+          </p>
+        </div>
+        <div class="col-lg-auto">
+          <a href="/hizmetlerimiz" class="btn btn-ky-outline">
+            Tüm Hizmetleri Gör <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <% featuredServices.forEach(function(service) { %>
+          <div class="col-md-6 col-lg-3 reveal">
+            <article class="ky-service-card">
+              <% if (service.badge) { %>
+                <span class="ky-service-badge"><%= service.badge %></span>
+              <% } %>
+              <div class="ky-service-icon">
+                <i class="bi <%= service.icon %>"></i>
+              </div>
+              <h3 class="h5 mb-2"><%= service.title %></h3>
+              <p class="small text-muted-ky mb-4 flex-grow-1"><%= service.shortDescription %></p>
+              <div class="pt-3 border-top d-flex align-items-center justify-content-between">
+                <span class="small fw-semibold text-primary">
+                  <i class="bi bi-clock me-1"></i><%= service.duration %>
+                </span>
+                <a href="/hizmetlerimiz#<%= service.slug %>" class="small fw-bold text-dark">
+                  Detay <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÇALIŞMA SÜRECİMİZ -->
+  <section class="section-padding bg-ice-soft">
+    <div class="container">
+      <div class="text-center mx-auto mb-5" style="max-width: 660px;">
+        <span class="section-badge"><i class="bi bi-diagram-2"></i> Nasıl Çalışıyoruz?</span>
+        <h2 class="display-6 fw-bold mb-2">4 Adımda Sorunsuz Klima Servisi</h2>
+        <p class="text-muted-ky mb-0">
+          İlk çağrıdan teslimata kadar planlı, temiz ve şeffaf bir teknik servis deneyimi sunuyoruz.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <% about.processSteps.forEach(function(item) { %>
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="ky-step-card">
+              <div class="ky-step-number"><%= item.step %></div>
+              <h3 class="h5 mb-2"><%= item.title %></h3>
+              <p class="small text-muted-ky mb-0"><%= item.description %></p>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEDEN BİZ & HAKKIMIZDA ÖZET -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5 reveal">
+          <span class="section-badge"><i class="bi bi-award"></i> Neden Klima Yaşar Usta?</span>
+          <h2 class="display-6 fw-bold mb-3"><%= about.heroTitle %></h2>
+          <p class="text-muted-ky mb-4"><%= about.story[0] %></p>
+          <p class="text-muted-ky mb-4"><%= about.story[1] %></p>
+          <a href="/hakkimizda" class="btn btn-ky-primary">
+            Bizi Daha Yakından Tanıyın <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+        <div class="col-lg-7">
+          <div class="row g-3">
+            <% about.values.forEach(function(val) { %>
+              <div class="col-sm-6 reveal">
+                <div class="ky-contact-card">
+                  <div class="ky-icon-box mb-3">
+                    <i class="bi <%= val.icon %>"></i>
+                  </div>
+                  <h3 class="h6 fw-bold mb-2"><%= val.title %></h3>
+                  <p class="small text-muted-ky mb-0"><%= val.description %></p>
+                </div>
+              </div>
+            <% }); %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HİZMET VERİLEN MARKALAR -->
+  <section class="py-5 bg-white border-top border-bottom">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="small fw-bold text-uppercase text-primary" style="letter-spacing: 0.08em;">
+          Tüm Popüler Markalarda Teknik Uzmanlık
+        </span>
+      </div>
+      <div class="row row-cols-2 row-cols-sm-4 g-3 justify-content-center">
+        <% about.brands.slice(0, 8).forEach(function(brand) { %>
+          <div class="col">
+            <div class="ky-brand-chip py-2 px-3 small"><%= brand %></div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÜŞTERİ YORUMLARI -->
+  <section class="section-padding bg-ice-soft">
+    <div class="container">
+      <div class="text-center mx-auto mb-5" style="max-width: 620px;">
+        <span class="section-badge"><i class="bi bi-chat-quote"></i> Müşteri Memnuniyeti</span>
+        <h2 class="display-6 fw-bold mb-2">Müşterilerimiz Ne Diyor?</h2>
+        <p class="text-muted-ky mb-0">
+          Gerçekleştirdiğimiz bakım, montaj ve arıza onarım hizmetlerimizden bazı geri bildirimler.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <% testimonials.forEach(function(review) { %>
+          <div class="col-lg-4 reveal">
+            <div class="ky-testimonial-card">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="ky-stars" aria-label="<%= review.rating %> üzerinden 5 yıldız">
+                    <% for (let i = 0; i < review.rating; i++) { %>
+                      <i class="bi bi-star-fill"></i>
+                    <% } %>
+                  </div>
+                  <span class="badge bg-ice-soft text-primary fw-semibold"><%= review.service %></span>
+                </div>
+                <p class="text-muted-ky mb-4">"<%= review.comment %>"</p>
+              </div>
+              <div class="d-flex align-items-center gap-3 pt-3 border-top">
+                <div class="ky-avatar-placeholder">
+                  <i class="bi bi-person"></i>
+                </div>
+                <div>
+                  <div class="fw-bold text-dark small"><%= review.name %></div>
+                  <div class="text-muted-ky" style="font-size: 0.8rem;"><%= review.location %></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIKÇA SORULAN SORULAR ÖNİZLEME -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-4 reveal">
+          <span class="section-badge"><i class="bi bi-question-circle"></i> Merak Edilenler</span>
+          <h2 class="h1 fw-bold mb-3">Sıkça Sorulan Sorular</h2>
+          <p class="text-muted-ky mb-4">
+            Klima bakımı, gaz dolumu, vakumlu montaj ve garanti süreçleri hakkında en sık gelen soruları yanıtladık.
+          </p>
+          <a href="/sss" class="btn btn-ky-outline">
+            Tüm Soruları Görüntüle <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+        <div class="col-lg-8 reveal">
+          <div class="accordion ky-accordion" id="homeFaqAccordion">
+            <% previewFaqs.forEach(function(item, idx) { %>
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="homeFaqHeading<%= idx %>">
+                  <button
+                    class="accordion-button <%= idx !== 0 ? 'collapsed' : '' %>"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#homeFaqCollapse<%= idx %>"
+                    aria-expanded="<%= idx === 0 ? 'true' : 'false' %>"
+                    aria-controls="homeFaqCollapse<%= idx %>"
+                  >
+                    <%= item.question %>
+                  </button>
+                </h3>
+                <div
+                  id="homeFaqCollapse<%= idx %>"
+                  class="accordion-collapse collapse <%= idx === 0 ? 'show' : '' %>"
+                  aria-labelledby="homeFaqHeading<%= idx %>"
+                  data-bs-parent="#homeFaqAccordion"
+                >
+                  <div class="accordion-body"><%= item.answer %></div>
+                </div>
+              </div>
+            <% }); %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- include('../partials/cta-banner') %>
+</main>
+
+<%- include('../partials/footer') %>

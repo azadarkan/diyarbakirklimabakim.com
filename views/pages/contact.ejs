@@ -1,0 +1,271 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+
+<main>
+  <!-- SAYFA BAŞLIĞI -->
+  <section class="ky-page-header">
+    <div class="container">
+      <nav class="ky-breadcrumb" aria-label="Sayfa yolu">
+        <a href="/">Ana Sayfa</a>
+        <i class="bi bi-chevron-right small"></i>
+        <span>İletişim</span>
+      </nav>
+      <h1 class="mb-3">İletişim & Servis Talebi</h1>
+      <p class="fs-5 mb-0">
+        Bakım, montaj veya arıza onarımı için aşağıdaki formu doldurabilir ya da telefon / WhatsApp üzerinden bize ulaşabilirsiniz.
+      </p>
+    </div>
+  </section>
+
+  <!-- HIZLI İLETİŞİM KARTLARI (Kişisel bilgiler şimdilik xxxxx) -->
+  <section class="pt-5 pb-2">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-md-6 col-lg-3 reveal">
+          <div class="ky-contact-card">
+            <div class="ky-icon-box mb-3"><i class="bi bi-telephone-fill"></i></div>
+            <h2 class="h6 fw-bold mb-1">Telefon</h2>
+            <p class="small text-muted-ky mb-2">Hızlı arıza ve randevu hattı</p>
+            <a href="tel:<%= site.contact.phoneHref %>" class="fw-bold text-primary">
+              <%= site.contact.phoneDisplay %>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 reveal">
+          <div class="ky-contact-card">
+            <div class="ky-icon-box mb-3 text-success" style="background: #ecfdf5;">
+              <i class="bi bi-whatsapp"></i>
+            </div>
+            <h2 class="h6 fw-bold mb-1">WhatsApp Destek</h2>
+            <p class="small text-muted-ky mb-2">Fotoğraf veya arıza kodu gönderin</p>
+            <span class="fw-bold text-success"><%= site.contact.whatsappDisplay %></span>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 reveal">
+          <div class="ky-contact-card">
+            <div class="ky-icon-box mb-3"><i class="bi bi-envelope-fill"></i></div>
+            <h2 class="h6 fw-bold mb-1">E-posta</h2>
+            <p class="small text-muted-ky mb-2">Kurumsal teklif ve talepleriniz için</p>
+            <a href="mailto:<%= site.contact.email %>" class="fw-bold text-primary">
+              <%= site.contact.email %>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 reveal">
+          <div class="ky-contact-card">
+            <div class="ky-icon-box mb-3"><i class="bi bi-geo-alt-fill"></i></div>
+            <h2 class="h6 fw-bold mb-1">Adres</h2>
+            <p class="small text-muted-ky mb-2">Servis merkezi konumu</p>
+            <span class="fw-bold text-dark"><%= site.contact.address %></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM & ÇALIŞMA SAATLERİ -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+        <!-- Servis Talep Formu (POST /api/contact JSON) -->
+        <div class="col-lg-7 reveal">
+          <div class="ky-form-card">
+            <span class="section-badge"><i class="bi bi-send"></i> Online Servis Formu</span>
+            <h2 class="h3 fw-bold mb-2">Servis Talebi Oluşturun</h2>
+            <p class="small text-muted-ky mb-4">
+              Bilgilerinizi bırakın, teknik ekibimiz en kısa sürede sizi arayarak uygun randevu saatini netleştirsin.
+            </p>
+
+            <!-- Dinamik JSON Yanıt Mesaj Kutusu -->
+            <div id="contactFormAlert" class="d-none" role="alert"></div>
+
+            <form id="contactRequestForm" action="/api/contact" method="POST" class="needs-validation" novalidate>
+              <!-- Bot koruması (honeypot): normal kullanıcılar görmez -->
+              <div class="visually-hidden" aria-hidden="true">
+                <label for="website">Web Sitesi</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="fullName" class="form-label">Ad Soyad *</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="fullName"
+                    name="fullName"
+                    placeholder="Adınız ve soyadınız"
+                    required
+                  />
+                  <div class="invalid-feedback">Lütfen adınızı ve soyadınızı girin.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="phone" class="form-label">Telefon Numarası *</label>
+                  <input
+                    type="tel"
+                    class="form-control"
+                    id="phone"
+                    name="phone"
+                    placeholder="05XX XXX XX XX"
+                    required
+                  />
+                  <div class="invalid-feedback">Lütfen geçerli bir telefon numarası girin.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="email" class="form-label">E-posta (Opsiyonel)</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="email"
+                    name="email"
+                    placeholder="ornek@eposta.com"
+                  />
+                </div>
+
+                <div class="col-md-6">
+                  <label for="district" class="form-label">İlçe / Mahalle *</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="district"
+                    name="district"
+                    placeholder="Örn: xxxxx"
+                    required
+                  />
+                  <div class="invalid-feedback">Lütfen bulunduğunuz bölgeyi yazın.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="serviceType" class="form-label">Talep Edilen Hizmet *</label>
+                  <select class="form-select" id="serviceType" name="serviceType" required>
+                    <option value="" selected disabled>Hizmet seçiniz...</option>
+                    <% services.forEach(function(s) { %>
+                      <option value="<%= s.title %>"><%= s.title %></option>
+                    <% }); %>
+                    <option value="Diğer / Genel Bilgi">Diğer / Genel Bilgi</option>
+                  </select>
+                  <div class="invalid-feedback">Lütfen bir hizmet türü seçin.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="brandModel" class="form-label">Klima Marka / Tipi</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="brandModel"
+                    name="brandModel"
+                    placeholder="Örn: Daikin 12000 BTU İnverter"
+                  />
+                </div>
+
+                <div class="col-md-6">
+                  <label for="preferredDate" class="form-label">Tercih Edilen Tarih</label>
+                  <input type="date" class="form-control" id="preferredDate" name="preferredDate" />
+                </div>
+
+                <div class="col-12">
+                  <label for="message" class="form-label">Arıza veya Talep Detayı *</label>
+                  <textarea
+                    class="form-control"
+                    id="message"
+                    name="message"
+                    rows="4"
+                    placeholder="Klimanızdaki sorunu, hata kodunu veya talep ettiğiniz işlemi kısaca yazabilirsiniz..."
+                    required
+                  ></textarea>
+                  <div class="invalid-feedback">Lütfen talebinizi kısaca açıklayın.</div>
+                </div>
+
+                <div class="col-12 pt-2">
+                  <button type="submit" id="contactSubmitBtn" class="btn btn-ky-primary btn-lg w-100">
+                    <i class="bi bi-send-check me-2"></i>Servis Talebini Gönder
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Sağ Sütun: Çalışma Saatleri, Hizmet Bölgeleri & Harita Alanı -->
+        <div class="col-lg-5 reveal">
+          <div class="d-flex flex-column gap-4">
+            <div class="ky-contact-card p-4">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="ky-icon-box"><i class="bi bi-clock-history"></i></div>
+                <div>
+                  <h3 class="h5 mb-0">Çalışma Saatlerimiz</h3>
+                  <span class="small text-muted-ky">Randevulu ve acil teknik destek</span>
+                </div>
+              </div>
+
+              <ul class="list-unstyled mb-0 small">
+                <li class="d-flex justify-content-between py-2 border-bottom">
+                  <span class="text-muted-ky">Pazartesi - Cuma</span>
+                  <span class="fw-bold text-dark"><%= site.contact.workingHours.weekdays %></span>
+                </li>
+                <li class="d-flex justify-content-between py-2 border-bottom">
+                  <span class="text-muted-ky">Cumartesi</span>
+                  <span class="fw-bold text-dark"><%= site.contact.workingHours.saturday %></span>
+                </li>
+                <li class="d-flex justify-content-between py-2 border-bottom">
+                  <span class="text-muted-ky">Pazar</span>
+                  <span class="fw-bold text-dark"><%= site.contact.workingHours.sunday %></span>
+                </li>
+                <li class="d-flex justify-content-between pt-2">
+                  <span class="text-muted-ky">Acil Servis</span>
+                  <span class="fw-bold text-primary"><%= site.contact.workingHours.emergency %></span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="ky-contact-card p-4">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="ky-icon-box"><i class="bi bi-map"></i></div>
+                <div>
+                  <h3 class="h5 mb-0">Firma & Hizmet Bölgesi</h3>
+                  <span class="small text-muted-ky">Kişisel veriler <code>data/site.json</code>'dan yönetilir</span>
+                </div>
+              </div>
+
+              <div class="small d-flex flex-column gap-2 text-muted-ky">
+                <div><strong class="text-dark">Yetkili:</strong> <%= site.brand.ownerName %></div>
+                <div><strong class="text-dark">İl / İlçe:</strong> <%= site.contact.city %> / <%= site.contact.district %></div>
+                <div><strong class="text-dark">Hizmet Bölgeleri:</strong> <%= site.contact.serviceAreas.join(', ') %></div>
+                <div><strong class="text-dark">Vergi Dairesi / No:</strong> <%= site.brand.taxOffice %> / <%= site.brand.taxNumber %></div>
+              </div>
+            </div>
+
+            <!-- Harita Alanı -->
+            <% if (site.contact.mapEmbedUrl) { %>
+              <div class="ratio ratio-16x9 rounded-4 overflow-hidden border shadow-sm">
+                <iframe
+                  src="<%= site.contact.mapEmbedUrl %>"
+                  style="border: 0;"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  title="Klima Yaşar Usta Konum Haritası"
+                ></iframe>
+              </div>
+            <% } else { %>
+              <div class="ky-map-placeholder">
+                <i class="bi bi-geo-alt-fill fs-1 text-primary mb-2"></i>
+                <h3 class="h6 fw-bold mb-1">Harita Konumu (xxxxx)</h3>
+                <p class="small text-muted-ky mb-0">
+                  <code>data/site.json</code> içindeki <code>contact.mapEmbedUrl</code> alanına Google Maps embed linki eklendiğinde harita burada otomatik görünür.
+                </p>
+              </div>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "faq-1",
+    "category": "bakim",
+    "categoryLabel": "Bakım & Temizlik",
+    "question": "Klima bakımı ne sıklıkla yapılmalıdır?",
+    "answer": "Ev tipi klimalarda yılda en az 1 kez (tercihen yaz sezonu öncesinde ilkbaharda), hem ısıtma hem soğutma amaçlı yoğun kullanılan cihazlarda ise yılda 2 kez (ilkbahar ve sonbahar) profesyonel bakım yaptırılması önerilir. İş yerleri ve restoran gibi ortamlarda kullanım yoğunluğuna göre 3-6 ayda bir bakım idealdir."
+  },
+  {
+    "id": "faq-2",
+    "category": "bakim",
+    "categoryLabel": "Bakım & Temizlik",
+    "question": "Klima bakımı yaptırmazsam ne olur?",
+    "answer": "Bakımsız klimaların serpantin ve filtrelerinde biriken toz, küf ve bakteriler ortama kötü koku yayar ve solunum yolu rahatsızlıklarını tetikleyebilir. Ayrıca hava akışı zorlandığı için klima daha fazla elektrik harcar, soğutma/ısıtma performansı düşer, drenaj hattı tıkanarak su akıtır ve kompresör ömrü kısalır."
+  },
+  {
+    "id": "faq-3",
+    "category": "ariza",
+    "categoryLabel": "Arıza & Gaz",
+    "question": "Klimam çalışıyor ama yeterince soğutmuyor, sebebi nedir?",
+    "answer": "Yetersiz soğutmanın en yaygın nedenleri kirli filtre ve serpantinler, gaz eksikliği (kaçak kaynaklı), dış ünite fan veya kapasitör arızası, yanlış mod seçimi ya da mekan için yetersiz BTU kapasitesidir. Teknik ekibimiz yerinde basınç, akım ve sıcaklık ölçümü yaparak kesin sebebi kısa sürede belirler."
+  },
+  {
+    "id": "faq-4",
+    "category": "ariza",
+    "categoryLabel": "Arıza & Gaz",
+    "question": "Klimanın iç ünitesinden su akıyor, ne yapmalıyım?",
+    "answer": "İç üniteden su damlaması genellikle drenaj (tahliye) hortumunun tıkanması, eğiminin bozulması, drenaj tavasının kirlenmesi veya aşırı kirli filtreden kaynaklanan buzlanma nedeniyle oluşur. Cihazı kapatıp servis talep etmeniz önerilir; tıkanıklık açma ve temizlik ile sorun kısa sürede çözülür."
+  },
+  {
+    "id": "faq-5",
+    "category": "ariza",
+    "categoryLabel": "Arıza & Gaz",
+    "question": "Klima gazı her yıl biter mi? Sürekli gaz doldurmak gerekir mi?",
+    "answer": "Hayır. Klima soğutucu gazı kapalı bir devre içinde dolaşır ve normal koşullarda tükenmez. Eğer klimanızda gaz eksilmişse sistemde mutlaka bir sızıntı (kaçak) vardır. Önce azot testi ile kaçak tespit edilip onarılmalı, ardından vakum yapılarak fabrika gramajına göre gaz doldurulmalıdır."
+  },
+  {
+    "id": "faq-6",
+    "category": "montaj",
+    "categoryLabel": "Montaj & Taşıma",
+    "question": "Taşınırken klimamı nasıl söktürmeliyim?",
+    "answer": "Klima sökümü (demontaj) mutlaka uzman bir teknisyen tarafından yapılmalıdır. Söküm öncesi soğutucu gazın dış üniteye toplanması (pump-down işlemi) gerekir. Aksi halde gaz havaya kaçar, sisteme nem girer ve yeni yerde montaj sırasında ek gaz dolumu ile arıza maliyeti doğar."
+  },
+  {
+    "id": "faq-7",
+    "category": "montaj",
+    "categoryLabel": "Montaj & Taşıma",
+    "question": "Klima montajında vakumlama neden önemlidir?",
+    "answer": "Vakumlama, bakır borular ve iç ünite içerisindeki hava ile nemin tamamen tahliye edilmesini sağlar. Vakum yapılmadan devreye alınan özellikle R32 ve R410A gazlı inverter klimalarda nem, soğutucu gaz ve kompresör yağıyla tepkimeye girerek verimi düşürür ve kompresör arızasına yol açar."
+  },
+  {
+    "id": "faq-8",
+    "category": "servis",
+    "categoryLabel": "Servis & Garanti",
+    "question": "Hangi klima markalarına servis hizmeti veriyorsunuz?",
+    "answer": "Arçelik, Beko, Bosch, Daikin, Mitsubishi Electric, Mitsubishi Heavy, LG, Samsung, Vestel, Baymak, Demirdöküm, Toshiba, Gree, Midea, Airfel, ECA ve diğer tüm yaygın duvar tipi, salon tipi, kaset tipi ve inverter klima markalarına özel teknik servis hizmeti sunuyoruz."
+  },
+  {
+    "id": "faq-9",
+    "category": "servis",
+    "categoryLabel": "Servis & Garanti",
+    "question": "Servis randevusu aldıktan ne kadar süre sonra geliyorsunuz?",
+    "answer": "Yoğunluk durumuna bağlı olarak çoğu servis talebine aynı gün içinde veya talebinize göre ertesi gün belirlediğiniz saat aralığında müdahale ediyoruz. Acil arızalarda mümkün olan en hızlı yönlendirmeyi sağlıyoruz."
+  },
+  {
+    "id": "faq-10",
+    "category": "servis",
+    "categoryLabel": "Servis & Garanti",
+    "question": "Yapılan işlemler ve değişen parçalar garantili mi?",
+    "answer": "Evet. Gerçekleştirdiğimiz tüm bakım, montaj, onarım ve yedek parça değişimi işlemleri 1 yıl işçilik ve parça garantisi kapsamındadır. İşlem sonunda yapılan kontroller hakkında detaylı bilgi paylaşılır."
+  }
+]

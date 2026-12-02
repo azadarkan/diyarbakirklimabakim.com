@@ -1,0 +1,122 @@
+<!-- Üst Bilgi Çubuğu -->
+<div class="ky-topbar d-none d-lg-block">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-4">
+        <span class="d-inline-flex align-items-center gap-2">
+          <i class="bi bi-geo-alt text-info"></i>
+          <span>Adres: <%= site.contact.address %></span>
+        </span>
+        <span class="d-inline-flex align-items-center gap-2">
+          <i class="bi bi-clock text-info"></i>
+          <span>Çalışma Saatleri: <%= site.contact.workingHours.weekdays %></span>
+        </span>
+      </div>
+      <div class="d-flex align-items-center gap-4">
+        <a href="tel:<%= site.contact.phoneHref %>" class="d-inline-flex align-items-center gap-2 fw-semibold">
+          <i class="bi bi-telephone-fill text-info"></i>
+          <span><%= site.contact.phoneDisplay %></span>
+        </a>
+        <a href="mailto:<%= site.contact.email %>" class="d-inline-flex align-items-center gap-2">
+          <i class="bi bi-envelope text-info"></i>
+          <span><%= site.contact.email %></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Ana Navigasyon -->
+<header class="sticky-top">
+  <nav class="navbar navbar-expand-lg ky-navbar" aria-label="Ana menü">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="/">
+        <span class="ky-brand-mark">
+          <i class="bi bi-snow2"></i>
+        </span>
+        <span class="d-flex flex-column">
+          <span class="ky-brand-title"><%= site.brand.name %></span>
+          <span class="ky-brand-sub">Klima Teknik Servis</span>
+        </span>
+      </a>
+
+      <button
+        class="navbar-toggler border-0 shadow-none"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#mobileNavOffcanvas"
+        aria-controls="mobileNavOffcanvas"
+        aria-label="Menüyü aç"
+      >
+        <i class="bi bi-list fs-2 text-dark"></i>
+      </button>
+
+      <!-- Masaüstü Menü -->
+      <div class="collapse navbar-collapse" id="desktopNavbar">
+        <ul class="navbar-nav mx-auto gap-1">
+          <% site.navigation.forEach(function(item) { %>
+            <li class="nav-item">
+              <a
+                class="nav-link <%= activePage === item.key ? 'active' : '' %>"
+                href="<%= item.href %>"
+                <% if (activePage === item.key) { %>aria-current="page"<% } %>
+              >
+                <%= item.label %>
+              </a>
+            </li>
+          <% }); %>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <a href="tel:<%= site.contact.phoneHref %>" class="btn btn-ky-outline btn-sm d-none d-xl-inline-flex align-items-center gap-2">
+            <i class="bi bi-telephone"></i>
+            <span><%= site.contact.phoneDisplay %></span>
+          </a>
+          <a href="/iletisim" class="btn btn-ky-primary btn-sm d-inline-flex align-items-center gap-2">
+            <i class="bi bi-calendar2-check"></i>
+            <span>Servis Talebi</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- Mobil Offcanvas Menü -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="mobileNavOffcanvas" aria-labelledby="mobileNavLabel">
+  <div class="offcanvas-header border-bottom">
+    <div class="d-flex align-items-center gap-2" id="mobileNavLabel">
+      <span class="ky-brand-mark" style="width: 36px; height: 36px; font-size: 1rem;">
+        <i class="bi bi-snow2"></i>
+      </span>
+      <span class="fw-bold text-dark"><%= site.brand.name %></span>
+    </div>
+    <button type="button" class="btn-close shadow-none" data-bs-dismiss="offcanvas" aria-label="Kapat"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column justify-content-between">
+    <ul class="nav flex-column gap-1">
+      <% site.navigation.forEach(function(item) { %>
+        <li class="nav-item">
+          <a
+            class="nav-link py-2 px-3 rounded-3 fw-semibold <%= activePage === item.key ? 'bg-ice-soft text-primary' : 'text-dark' %>"
+            href="<%= item.href %>"
+          >
+            <%= item.label %>
+          </a>
+        </li>
+      <% }); %>
+    </ul>
+
+    <div class="pt-4 border-top d-flex flex-column gap-2">
+      <div class="small text-muted-ky mb-2">
+        <div><i class="bi bi-telephone me-2 text-primary"></i><%= site.contact.phoneDisplay %></div>
+        <div><i class="bi bi-geo-alt me-2 text-primary"></i><%= site.contact.address %></div>
+      </div>
+      <a href="/iletisim" class="btn btn-ky-primary w-100">
+        <i class="bi bi-calendar2-check me-2"></i>Hızlı Servis Talebi Oluştur
+      </a>
+      <a href="tel:<%= site.contact.phoneHref %>" class="btn btn-ky-outline w-100">
+        <i class="bi bi-telephone me-2"></i>Hemen Ara (<%= site.contact.phoneDisplay %>)
+      </a>
+    </div>
+  </div>
+</div>

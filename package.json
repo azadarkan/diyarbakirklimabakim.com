@@ -1,0 +1,20 @@
+{
+  "name": "klima-yasar-usta",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Klima Yaşar Usta - Klima Teknik Servis, Bakım, Montaj ve Onarım Web Uygulaması (Node.js + EJS + JSON)",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "start:prod": "NODE_ENV=production node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  }
+}

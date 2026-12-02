@@ -1,0 +1,64 @@
+{
+  "brand": {
+    "name": "Klima Yaşar Usta",
+    "shortName": "Yaşar Usta",
+    "tagline": "Güvenilir Klima Teknik Servis, Bakım & Montaj",
+    "description": "Tüm marka ve model klimalarınız için hızlı, garantili ve profesyonel bakım, montaj, arıza onarım ve gaz dolumu hizmetleri.",
+    "foundedYear": "xxxxx",
+    "ownerName": "xxxxx",
+    "taxOffice": "xxxxx",
+    "taxNumber": "xxxxx"
+  },
+  "contact": {
+    "phoneDisplay": "+905464212128",
+    "phoneHref": "+905464212128",
+    "whatsappDisplay": "905464212128",
+    "whatsappNumber": "905464212128",
+    "email": "xxxxx",
+    "address": "xxxxx",
+    "district": "xxxxx",
+    "city": "xxxxx",
+    "serviceAreas": ["xxxxx"],
+    "workingHours": {
+      "weekdays": "xxxxx",
+      "saturday": "xxxxx",
+      "sunday": "xxxxx",
+      "emergency": "xxxxx"
+    },
+    "mapEmbedUrl": ""
+  },
+  "social": {
+    "instagram": "xxxxx",
+    "facebook": "xxxxx",
+    "youtube": "xxxxx"
+  },
+  "navigation": [
+    { "label": "Ana Sayfa", "href": "/", "key": "home" },
+    { "label": "Hakkımızda", "href": "/hakkimizda", "key": "about" },
+    { "label": "Hizmetlerimiz", "href": "/hizmetlerimiz", "key": "services" },
+    { "label": "S.S.S.", "href": "/sss", "key": "faq" },
+    { "label": "İletişim", "href": "/iletisim", "key": "contact" }
+  ],
+  "trustBadges": [
+    {
+      "icon": "bi-shield-check",
+      "title": "1 Yıl İşçilik Garantisi",
+      "subtitle": "Yapılan tüm bakım ve onarımlarda güvence"
+    },
+    {
+      "icon": "bi-lightning-charge",
+      "title": "Aynı Gün Servis",
+      "subtitle": "Hızlı arıza tespiti ve yerinde müdahale"
+    },
+    {
+      "icon": "bi-tools",
+      "title": "Uzman Teknik Ekip",
+      "subtitle": "Sertifikalı ve deneyimli klima ustaları"
+    },
+    {
+      "icon": "bi-cash-coin",
+      "title": "Şeffaf Fiyatlandırma",
+      "subtitle": "İşlem öncesi net bilgi, sürpriz ücret yok"
+    }
+  ]
+}
